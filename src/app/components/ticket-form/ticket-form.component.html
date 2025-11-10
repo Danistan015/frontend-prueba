@@ -1,0 +1,71 @@
+<div class="form-container">
+  <h2>Gestión de Tiquetes</h2>
+
+  <!-- Crear tiquete -->
+  <form (ngSubmit)="onSubmit()" class="form-box">
+    <div class="form-group">
+      <label>Número del tiquete:</label>
+      <input type="text" [(ngModel)]="ticket.number" name="number" required />
+    </div>
+
+    <div class="form-group">
+      <label>Precio:</label>
+      <input type="number" [(ngModel)]="ticket.price" name="price" required />
+    </div>
+
+    <div class="form-group">
+      <label>ID del sorteo:</label>
+      <input type="number" [(ngModel)]="ticket.lotteryId" name="lotteryId" required />
+    </div>
+
+    <button type="submit" class="btn">Crear Tiquete</button>
+  </form>
+
+  <hr />
+
+  <!-- Vender tiquete -->
+  <div class="form-box">
+    <h3>Vender Tiquete</h3>
+    <div class="form-group-inline">
+      <label>ID del Tiquete:</label>
+      <input type="text" #ticketIdInput />
+      <label>ID del Cliente:</label>
+      <input type="text" #clientIdInput />
+      <button (click)="venderTicket(ticketIdInput.value, clientIdInput.value)" class="btn-secondary">
+        Vender
+      </button>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Consultar tiquetes -->
+  <div class="form-box">
+    <h3>Consultar Tiquetes por Cliente</h3>
+    <div class="form-group-inline">
+      <label>ID del Cliente:</label>
+      <input type="text" #clientIdSearch />
+      <button (click)="cargarTicketsPorCliente(clientIdSearch.value)" class="btn">
+        Buscar
+      </button>
+    </div>
+
+    <ul *ngIf="tickets.length > 0" class="ticket-list">
+      <li *ngFor="let t of tickets">
+        <span class="ticket-number">#{{ t.number }}</span>
+        — <span [ngClass]="{ vendido: t.status === 'SOLD', disponible: t.status === 'AVAILABLE' }">
+          {{ t.status }}
+        </span>
+        — <b>${{ t.price }}</b>
+      </li>
+    </ul>
+
+    <p *ngIf="tickets.length === 0 && mensaje" class="mensaje">
+      {{ mensaje }}
+    </p>
+  </div>
+
+  <p class="mensaje" [ngClass]="{ exito: mensaje.includes('éxito'), error: mensaje.includes('Error') }">
+    {{ mensaje }}
+  </p>
+</div>

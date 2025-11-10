@@ -1,0 +1,55 @@
+<div class="form-container">
+  <h2>Registrar Sorteo</h2>
+
+  <form (ngSubmit)="onSubmit()" class="form-box">
+    <div class="form-group">
+      <label for="name">Nombre del sorteo:</label>
+      <input
+        id="name"
+        type="text"
+        [(ngModel)]="lottery.name"
+        name="name"
+        placeholder="Ej. Lotería del Café"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="date">Fecha del sorteo:</label>
+      <input
+        id="date"
+        type="datetime-local"
+        [(ngModel)]="lottery.drawDate"
+        name="drawDate"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn">Registrar Sorteo</button>
+  </form>
+
+  <p class="mensaje" [ngClass]="{ exito: mensaje.includes('éxito'), error: mensaje.includes('Error') }">
+    {{ mensaje }}
+  </p>
+</div>
+
+<!-- Tabla de sorteos -->
+<div class="table-container">
+  <h3>Listado de Sorteos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let l of lotteries">
+        <td>{{ l.id }}</td>
+        <td>{{ l.name }}</td>
+        <td>{{ l.drawDate | date: 'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

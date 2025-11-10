@@ -1,0 +1,62 @@
+/* ====== Estilo general del navbar ====== */
+.navbar {
+  background-color: #2f3297; /* verde oliva GEN */
+  color: #fff;
+  padding: 12px 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ====== Contenedor del nav ====== */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ====== Marca ====== */
+.brand {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+/* ====== Enlaces ====== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s, border-bottom 0.2s;
+  padding-bottom: 2px;
+}
+
+.nav-links a:hover {
+  color: #e5e5e5;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+/* ====== Enlace activo ====== */
+.active {
+  border-bottom: 2px solid #fff;
+  font-weight: 600;
+}
+
+/* ====== Contenido principal ====== */
+.main-content {
+  padding: 20px 40px;
+  background-color: #f9faf6;
+  min-height: calc(100vh - 70px);
+}

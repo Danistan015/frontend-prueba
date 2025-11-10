@@ -1,0 +1,105 @@
+.form-container {
+  max-width: 450px;
+  margin: 40px auto;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+h2, h3 {
+  text-align: center;
+  color: #2f3297;
+  margin-bottom: 20px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: #2f3297;
+  box-shadow: 0 0 4px rgba(129, 142, 83, 0.4);
+}
+
+.btn {
+  background-color: #2f3297;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #2f3297;
+}
+
+.mensaje {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.exito {
+  color: #2f3297;
+}
+
+.error {
+  color: #d9534f;
+}
+
+/* Tabla */
+.table-container {
+  max-width: 600px;
+  margin: 40px auto;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+th {
+  background-color: #2f3297;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f3f3f3;
+}
